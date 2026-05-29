@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Produtos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.css') }}">
+</head>
+<body style ="background-color: darkgray;">
+    <div class="container">
+        <h1 style="text-align: center; text-decoration-line: underline;">Lista de Produtos</h1>
+        <table class="table table-hover" style="border: 0cap;">
+            <thead class="table-dark">
+                <tr>
+                    <th>Nome</th>
+                    <th>Categoria</th>
+                    <th>Preço</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for produto in produtos %}
+                <tr>
+                    <td>{{ produto.nome }}</td>
+                    <td>{{ produto.categoria }}</td>
+                    <td>R${{ produto.preco }}</td>
+                    <td><a href="{{ url_for('add_to_cart', produto_id=produto.id) }}" class="btn btn-success">Adicionar ao Carrinho</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <a href="{{ url_for('carrinho') }}" class="btn btn-primary">Ver Carrinho</a>
+        <a href="{{ url_for('logout') }}" class="btn btn-secondary">Logout</a>
+    </div>
+</body>
+</html>

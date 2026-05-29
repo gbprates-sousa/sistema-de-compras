@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados dos Testes - Mercadin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.css') }}">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h2 class="mb-0">Resultados dos Testes Automáticos</h2>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="card-title">Mercadin - Testes de Rotas</h4>
+                        <div class="alert alert-info">
+                            <strong>Testes executados:</strong>
+                            <ul class="mb-0">
+                                <li>Rota /home - Deve retornar Status 200</li>
+                                <li>Rota /inexistente - Deve retornar Status 404</li>
+                            </ul>
+                        </div>
+
+                        <h5 class="mt-4">Resultados:</h5>
+                        <div class="list-group">
+                            {% for resultado in resultados %}
+                            <div class="list-group-item {% if 'PASSOU' in resultado %}list-group-item-success{% elif 'FALHOU' in resultado %}list-group-item-danger{% else %}list-group-item-warning{% endif %}">
+                                <strong>{{ resultado }}</strong>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mt-4">
+                            <a href="{{ url_for('home') }}" class="btn btn-primary">Voltar para Home</a>
+                            <button onclick="location.reload()" class="btn btn-secondary">Executar Teste Novamente</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

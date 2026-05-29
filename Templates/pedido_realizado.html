@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedido Realizado</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.css') }}">
+</head>
+<body style="background-color: darkgray;">
+    <div class="container text-center" style="margin-top: 50px;">
+        <h1 style="text-decoration: underline;">Pedido Realizado com Sucesso!</h1>
+        <div class="my-4">
+            <a href="{{ url_for('lista_produtos') }}" class="btn btn-primary">Continuar Comprando</a>
+        </div>
+        <img src="{{ url_for('static', filename='check.webp') }}" width="350" alt="Confirmação">
+    </div>
+</body>
+</html>
+
